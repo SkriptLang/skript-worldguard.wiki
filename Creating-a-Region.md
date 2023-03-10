@@ -9,7 +9,7 @@ A global region is the simplest to create. All you need is a name (also referred
 
 The syntax for creating a global region is:
 ```yaml
-create [a] [new] [temporary] global [worldguard] region [(with [the] (name|id)|named)] %string% (in|of) [[the] world] %world%
+create [a] [new] [temporary] global [worldguard] region [named] %string% in [[the] world] %world%
 ```
 
 > If you create a `temporary` region, the region will be deleted when the server restarts.
@@ -45,7 +45,7 @@ While it takes some more information to create cuboid regions, it is still quite
 
 The syntax for creating a cuboid region is:
 ```yaml
-create [a] [new] [temporary] [(cuboid|rectangular)] [worldguard] region [(with [the] (name|id)|named)] %string% [(in|of) [[the] world] %world%] (between|from) %location% (to|and) %location%
+create [a] [new] [:temporary] [cuboid|rectangular] [worldguard] region [named] %string% [in [[the] world] %-world%] (between|from) %location% (to|and) %location%
 ```
 
 > You may have noticed that you don't need to specify a world. This is because the location parameters may already contain a world. If you're sure the locations you're putting in the effect have a world, you don't need to specify it. It's important that both locations have the same world too. If the world of the two locations don't match, or if they don't have a world, the effect will silently fail.
@@ -77,7 +77,7 @@ Last up is a polygonal region. These are the most complicated regions WorldGuard
 
 Most importantly, the syntax for creating a polygonal region is:
 ```yaml
-create [a] [new] [temporary] polygonal [worldguard] region [(with [the] (name|id)|named)] %string% [(in|of) [[the] world] %world%] with [a] min[imum] height of %number% and [a] max[imum] height of %number% with [the] points %locations%
+create [a] [new] [:temporary] polygonal [worldguard] region [named] %string% [in [[the] world] %-world%] with [a] min[imum] height of %number% and [a] max[imum] height of %number% with [the] points %locations%
 ```
 
 Just like cuboid regions, polygonal regions do not require a world to be specified as long as every point shares the same world.
