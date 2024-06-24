@@ -13,13 +13,13 @@ That means characters like percentage signs, parentheses, and colons aren't vali
 What if you wanted to make a custom command that lets users create a new region? While you could give access to WorldGuard's built in command, you could have far greater control by using Skript. If a user is going to be naming a region, you'll want to provide an error message if the name they give isn't valid. You could just check against these requirements yourself, but what if they changed in the future? You'd have to make sure your script is always up to date.
 
 While this probably isn't a situation many people are going to have, it's still useful to provide a utility for those that will. That's why skript-worldguard offers a condition to check if a string is a valid region name (or ID). The syntax for this condition is:
-```yaml
+```applescript
 %strings% (is|are) [a] valid [worldguard] region id
 %strings% (isn't|is not|aren't|are not) [a] valid [worldguard] region id
 ```
 
 If you wanted to use this in a command, it could look something like:
-```yaml
+```applescript
 command /createregion <text>:
   trigger:
     if arg-1 is not a valid region id:
