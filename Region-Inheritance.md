@@ -26,10 +26,10 @@ command /promote <text> <player>:
       message "<red>%player-argument% is already an owner of %{_region}%"
     else if player-argument is a member of {_region}:
       add player to the player owners of {_region}
-      message "<red>%player-argument% has been promoted to an owner of %{_region}%"
+      message "<green>%player-argument% has been promoted to an owner of %{_region}%"
     else:
       add player to the player members of {_region}
-      message "<red>%player-argument% has been promoted to a member of %{_region}%"
+      message "<green>%player-argument% has been promoted to a member of %{_region}%"
 ```
 
 ## Region Priority
