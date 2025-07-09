@@ -21,7 +21,7 @@ command /setblock <material>:
     if the player cannot build at the targeted block:
       message "<red>You do not have permission to modify your targeted block!"
     else:
-      set the targeted block to the first argument
+      set the targeted block to the material-argument
 ```
 
 ## Region Blocks
