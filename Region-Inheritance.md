@@ -17,6 +17,21 @@ There is also a condition for checking membership:
 %offlineplayers/strings% (is not|isn't|are not|aren't) ([a] member|[the|an] owner) of %worldguardregions%
 ```
 
+Consider this example command for promoting nonmembers to members, and members to owners:
+```applescript
+command /promote <text> <player>:
+  trigger:
+    set {_region} to the region text-argument in the player's world
+    if player-argument is an owner of {_region}:
+      message "<red>%player-argument% is already an owner of %{_region}%"
+    else if player-argument is a member of {_region}:
+      add player to the player owners of {_region}
+      message "<red>%player-argument% has been promoted to an owner of %{_region}%"
+    else:
+      add player to the player members of {_region}
+      message "<red>%player-argument% has been promoted to a member of %{_region}%"
+```
+
 ## Region Priority
 
 Every region has a priority, which affects how overlapping regions interact.
@@ -28,6 +43,14 @@ An expression is provided for obtaining and changing the priority of a region:
 %worldguardregions%'[s] [region] priority
 ```
 Since it is a numeric value, it supports adding, setting, removing, deleting, and resetting.
+
+Consider this example command to mess up your regions:
+```applescript
+command /messupmyregions:
+  trigger:
+    loop all regions:
+      set the priority of loop-worldguardregion to a random integer from 0 to 999
+```
 
 ## Region Parent
 
@@ -41,6 +64,19 @@ An expression is available for obtaining and changing the parent of a region:
 %worldguardregions%'[s] [region] parent[s]
 ```
 It supports setting, deleting, and resetting.
+
+> [!CAUTION]
+> Regions cannot have a cyclic parent tree.
+> For example, if you have two regions, ParentRegion and ChildRegion (where ParentRegion is the parent of ChildRegion), attempting to set ChildRegion as the parent of ParentRegion will result in a runtime error.
+
+Consider this example command for setting the parent of a region:
+```applescript
+command /setparent <text> <text>:
+  trigger:
+    set {_child} to the region text-argument-1 in player's world
+    set {_parent} to the region text-argument-2 in player's world
+    set the parent of {_child} to {_parent}
+```
 
 ---
 
