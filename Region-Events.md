@@ -55,3 +55,27 @@ We can view the result in game:
 
 https://github.com/user-attachments/assets/66a76c2a-7569-420f-8020-a6a93b388f3a
 
+### Movement Type
+
+The type of movement that led to a player entering/leaving a region is available through the `movement type` expression.
+For example:
+```applescript
+on region enter:
+  if the movement type is swimming:
+    message "You have swum into %region%!"
+```
+
+The available movement types are
+`respawn, respawning,
+embark, embarking,
+move, moving,
+glide, gliding,
+swim, swimming,
+teleport, teleporting, teleportation,
+ride, riding,
+non cancellable, not cancellable,
+cancellable`
+
+---
+
+Have ideas for new events? You can [click here](https://github.com/SkriptLang/skript-worldguard/discussions/categories/suggestions) to open a new discussion.
