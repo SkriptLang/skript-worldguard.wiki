@@ -61,10 +61,16 @@ Regions are also able to have a parent region. If a region has a parent, it inhe
 
 An expression is available for obtaining and changing the parent of a region:
 ```applescript
-[region] parent[s] of %worldguardregions%
-%worldguardregions%'[s] [region] parent[s]
+parent region[s] of %worldguardregions%
+%worldguardregions%'[s] parent region[s]
 ```
 It supports setting, deleting, and resetting.
+
+There is also an expression to obtain all parents of a region.
+For example, if a region's parent has a parent, that parent will also be returned:
+```applescript
+all [[of] the] parent regions of %worldguardregions%
+```
 
 > [!CAUTION]
 > Regions cannot have a cyclic parent tree.
@@ -76,7 +82,24 @@ command /setparent <text> <text>:
   trigger:
     set {_child} to the region text-argument-1 in player's world
     set {_parent} to the region text-argument-2 in player's world
-    set the parent of {_child} to {_parent}
+    set the parent region of {_child} to {_parent}
+```
+
+Additionally, there is a condition to test whether a region is a parent of another:
+```applescript
+%worldguardregions% (is|are) a parent region[s] of %worldguardregions%
+%worldguardregions% (is not|isn't|are not|aren't) a parent region[s] of %worldguardregions%
+```
+
+Consider this example command that prints all of the regions that a region is a parent of:
+```applescript
+command /printchildren <text>:
+  trigger:
+    set {_parent} to the region text-argument
+    message "Children of %{_parent}%:"
+    loop all regions:
+      if {_parent} is a parent region of loop-region:
+        message "- %loop-region%"
 ```
 
 ---
