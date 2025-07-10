@@ -30,15 +30,11 @@ https://github.com/user-attachments/assets/d2d96b31-23c7-4270-8076-e3f11ab1e8bd
 ### Tailored Listener
 
 Of course, you might want to control when your code runs, or more specifically, for what regions.
-The event supports specifying what regions (in what world) it should fire for:
+The event supports specifying what regions (and optionally what world) it should fire for:
 ```applescript
-enter[ing] of [the] [worldguard] region[s] [with [the] (name[s]|id[s])|named] %strings% (in|of) [[the] world] %string%
-(exit[ing]|leav(e|ing)) of [the] [worldguard] region[s] [with [the] (name[s]|id[s])|named] %strings% (in|of) [[the] world] %string%
+enter[ing] of [the] [worldguard] region[s] [with [the] (name[s]|id[s])|named] %strings% [(in|of) [[the] world] %string%]
+(exit[ing]|leav(e|ing)) of [the] [worldguard] region[s] [with [the] (name[s]|id[s])|named] %strings% [(in|of) [[the] world] %string%]
 ```
-
-> [!NOTE]
-> The region will not be validated at parse time.
-> If skript-worldguard is unable to locate the region when the event triggers, it will trigger a runtime error.
 
 Consider the following script that charges a fee to enter a region:
 ```applescript
