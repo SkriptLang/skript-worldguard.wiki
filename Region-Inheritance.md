@@ -4,12 +4,13 @@ There is support for both obtaining and modifying a region's members and owners.
 Members and owners may be players or strings/texts representing permission groups.
 The syntax for working with region members/owners is:
 ```applescript
-player (members|owners) of %worldguardregions%
-%worldguardregions%'[s] player (members|owners)
-(member|owner) groups of %worldguardregions%
-%worldguardregions%'[s] (member|owner) groups
+[player|group] (members|owners) of %worldguardregions%
+%worldguardregions%'[s] [player|group] (members|owners)
+(member|owner) (players|groups) of %worldguardregions%
+%worldguardregions%'[s] (member|owner) (players|groups)
 ```
 It supports adding, setting, removing, resetting, and deleting.
+If `player` or `group` is not specified, *both* sets of values will be returned.
 
 There is also a condition for checking membership:
 ```applescript
@@ -25,10 +26,10 @@ command /promote <text> <player>:
     if player-argument is an owner of {_region}:
       message "<red>%player-argument% is already an owner of %{_region}%"
     else if player-argument is a member of {_region}:
-      add player to the player owners of {_region}
+      add player to the owners of {_region}
       message "<green>%player-argument% has been promoted to an owner of %{_region}%"
     else:
-      add player to the player members of {_region}
+      add player to the members of {_region}
       message "<green>%player-argument% has been promoted to a member of %{_region}%"
 ```
 
