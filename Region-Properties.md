@@ -89,6 +89,20 @@ on region enter:
     message "Welcome to my wacky region!"
 ```
 
+## Region Contains
+
+Regions are integrated with Skript's '[contains](https://docs.skriptlang.org/docs.html?search=#CondContains)' condition, meaning you can check whether a region contains a location, block, chunk, etc.
+
+Consider this example:
+```applescript
+command /playersinregion <text>:
+  trigger:
+    set {_region} to the region text-argument
+    loop all players:
+      if {_region} contains loop-player:
+        send "%loop-player% is in %{_region}%"
+```
+
 ---
 
 Have ideas for new features? You can [click here](https://github.com/SkriptLang/skript-worldguard/discussions/categories/suggestions) to open a new discussion.
