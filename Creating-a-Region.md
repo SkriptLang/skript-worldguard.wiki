@@ -83,13 +83,14 @@ Every polygonal region has **at least three points**.
 
 Most importantly, the syntax for creating a polygonal region is:
 ```applescript
-create [a] [:temporary] polygonal [worldguard] region [named] %string% [in %-world%] with [a] min[imum] height of %number% and [a] max[imum] height of %number% with [the] points %locations%
+create [a] [:temporary] polygonal [worldguard] region [named] %string% [in %-world%] [with [a] min[imum] height of %-integer% and [a] max[imum] height of %-integer%] with [the] points %locations%
 ```
 
 Just like cuboid regions, polygonal regions do not require a world to be specified as long as every point shares the same world.
 However, there is some additional information now required.
 Since polygonal regions have many points, you are required to supply a list of them (at least three).
-The minimum and maximum height of polygonal regions are not based on the points either -- those must be separately specified.
+There is also the option of specifying the minimum and maximum height of the region.
+If these heights are not specified, they will instead be calculated from the provided points.
 
 Once again referencing the command from above, we can fill out this syntax.
 We will expand it to support new arguments for our minimum and maximum height values. It might look something like:
